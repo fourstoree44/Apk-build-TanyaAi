@@ -1,0 +1,71 @@
+name: KiosPanel Aplikasi
+
+on:
+  push:
+    branches:
+      - kiospanel-app-5692
+
+permissions:
+  contents: write
+
+jobs:
+  android:
+    name: Android
+    if: startsWith(github.event.head_commit.message, '[android]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      FILE_NAME: "tanyaai-1.0.0-1"
+      APP_DIR: "source/aplikasi"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with:
+          ref: "31f1083aa6b99a54026ceb39e3b021c6521eb78f"
+          path: source
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Siapkan aplikasi
+        run: node kiospanel/prepare.mjs
+      - name: Pasang library
+        run: bash kiospanel/install.sh android
+      - name: Build Android
+        run: bash kiospanel/android.sh
+        env:
+          ANDROID_KEYSTORE: ${{ secrets.KIOSPANEL_ANDROID_KEYSTORE_5692 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.KIOSPANEL_ANDROID_PASSWORD_5692 }}
+      - name: Simpan hasil
+        run: gh release create "$TAG" output/* --target "$GITHUB_REF_NAME" --title "$TITLE" --notes "Dibuat lewat KiosPanel." --latest=false
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: "kiospanel-5692-android-1"
+          TITLE: "TanyaAi 1.0.0 (1)"
+
+  iphone:
+    name: iPhone
+    if: startsWith(github.event.head_commit.message, '[iphone]')
+    runs-on: macos-26
+    timeout-minutes: 60
+    env:
+      APP_DIR: "source/aplikasi"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with:
+          ref: "31f1083aa6b99a54026ceb39e3b021c6521eb78f"
+          path: source
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Siapkan aplikasi
+        run: node kiospanel/prepare.mjs
+      - name: Pasang library
+        run: bash kiospanel/install.sh ios
+      - name: Build iPhone
+        run: bash kiospanel/ios.sh
+        env:
+          APPLE_API_KEY: ${{ secrets.KIOSPANEL_APPLE_KEY_5692 }}
+          APPLE_KEY_ID: ${{ secrets.KIOSPANEL_APPLE_KEY_ID_5692 }}
+          APPLE_ISSUER_ID: ${{ secrets.KIOSPANEL_APPLE_ISSUER_ID_5692 }}
+          APPLE_TEAM_ID: ${{ secrets.KIOSPANEL_APPLE_TEAM_ID_5692 }}

@@ -1,0 +1,10 @@
+{
+  "platform": "android",
+  "kind": "expo",
+  "name": "TanyaAi",
+  "slug": "tanyaai",
+  "package": "id.my.tanyaaifour.app",
+  "bundle": "id.my.tanyaaifour.app",
+  "versionCode": 1,
+  "keySha256": "01:42:A2:71:EF:A3:9C:F0:4B:A2:19:98:62:D3:17:43:ED:E2:BE:E5:E8:01:BB:09:35:37:64:5A:34:87:F5:B8"
+}
