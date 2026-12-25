@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<title>Tanya AI</title>
+<link rel="stylesheet" href="/style.css">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" href="/logo.svg">
+<script src="/theme.js"></script>
+</head>
+<body data-mode="login">
+<main id="auth-view" class="stage">
+  <div class="topbar"><a class="brand" href="/"><img src="/logo.svg" alt="">Tanya AI</a><div><a href="/">Tentang Tanya AI</a><button type="button" class="ghost" data-theme-toggle>Ganti tema</button></div></div>
+  <section class="glass" aria-labelledby="auth-title">
+    <div class="intro">
+      <h1 class="only-login">Selamat <br>datang!</h1>
+      <h1 class="only-signup">Ayo <br>mulai!</h1>
+      <h1 class="only-forgot">Tenang, <br>bisa diatur.</h1>
+      <h1 class="only-reset">Hampir <br>selesai.</h1>
+      <p class="only-login">Belum punya akun? Daftar pakai email dan username kamu sendiri.</p>
+      <p class="only-signup">Sudah punya akun? Masuk pakai username atau email kamu.</p>
+      <p class="only-forgot">Masukkan email yang kamu pakai saat daftar. Kami kirim link untuk membuat password baru.</p>
+      <p class="only-reset">Buat password baru untuk akunmu, minimal 8 karakter.</p>
+      <button type="button" role="tab" id="tab-signup" class="ghost only-login" aria-selected="false">Daftar</button>
+      <button type="button" role="tab" id="tab-login" class="ghost only-signup show-forgot show-reset" aria-selected="false">Masuk</button>
+    </div>
+    <div class="formside">
+      <h2 id="auth-title"><span class="only-login">Masuk</span><span class="only-signup">Buat akun</span></h2>
+      <form id="auth-form" novalidate>
+        <label class="f only-signup show-forgot"><span>Email</span><input id="email" type="email" autocomplete="email" maxlength="254"></label>
+        <label class="f hide-fr"><span id="uname-label">Username atau email</span><input id="username" autocomplete="username" required></label>
+        <label class="f hide-f"><span id="pw-label">Password</span><input id="password" type="password" autocomplete="current-password" required></label>
+        <p class="forgot only-login"><a href="#" id="forgot-link">Lupa password?</a></p>
+        <label class="f only-signup show-reset"><span>Konfirmasi password</span><input id="confirm" type="password" autocomplete="new-password"></label>
+        <label class="f" id="invite-wrap" hidden><span>Kode undangan</span><input id="invite" autocomplete="off"></label>
+        <div id="captcha"></div>
+        <p id="auth-error" class="error" role="alert" hidden></p>
+        <button id="resend" class="ghost" type="button" hidden>Kirim ulang email verifikasi</button>
+        <button id="auth-submit" class="primary" type="submit">Masuk</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<div id="chat-view" class="app" hidden>
+  <aside id="side" class="side" aria-label="Menu">
+    <div class="side-head"><a class="brand" href="/"><img src="/logo.svg" alt="">Tanya AI</a></div>
+    <div class="side-scroll">
+      <div class="label-row"><p class="group">Terbaru</p><button id="sort" type="button" class="iconbtn" data-ic="sort" aria-pressed="false" aria-label="Kelompokkan per tanggal" title="Kelompokkan per tanggal"></button></div>
+      <nav id="list" class="list" aria-label="Riwayat chat"></nav>
+      <p class="group">Lainnya</p>
+      <nav class="more" aria-label="Lainnya">
+        <a href="/settings.html#konektor" data-ic="plug">Konektor</a>
+        <a href="/settings.html#skill" data-ic="book">Skill</a>
+        <a href="/settings.html#api" data-ic="key">API key</a>
+        <button id="help" type="button" data-ic="spark">Cara pakai</button>
+        <a id="admin" href="/admin.html" data-ic="shield" hidden>Panel admin</a>
+      </nav>
+    </div>
+    <div class="side-foot">
+      <a class="round" href="/settings.html" data-ic="gear" aria-label="Pengaturan" title="Pengaturan"></a>
+      <input id="search" type="search" placeholder="Cari" aria-label="Cari chat">
+      <button id="new" type="button" class="round solid" data-ic="edit" aria-label="Chat baru" title="Chat baru"></button>
+    </div>
+  </aside>
+  <div id="scrim" class="scrim" hidden></div>
+  <section class="main">
+    <header class="bar">
+      <button id="menu" class="round" type="button" data-ic="menu" aria-label="Buka menu"></button>
+      <div class="bar-title"><strong id="title">Chat baru</strong><select id="model" aria-label="Model"></select></div>
+      <div class="bar-acts">
+        <button id="new2" type="button" data-ic="edit" aria-label="Chat baru" title="Chat baru"></button>
+        <button id="more" type="button" data-ic="more" aria-label="Pilihan chat" title="Pilihan chat"></button>
+      </div>
+    </header>
+    <p id="local" class="status" role="status" hidden></p>
+    <div id="messages" class="messages" aria-live="polite"></div>
+    <div class="dock">
+      <div id="thumbs" class="thumbs" hidden></div>
+      <button id="web" class="webchip" type="button" aria-pressed="false" data-ic="globe" hidden>Cari web aktif</button>
+      <form id="chat-form" class="composer">
+        <button id="plus" class="round" type="button" data-ic="plus" aria-label="Tambah lampiran dan alat"></button>
+        <input id="pick" type="file" multiple hidden>
+        <textarea id="prompt" rows="1" maxlength="8000" placeholder="Tanya apa aja" aria-label="Pesan"></textarea>
+        <button id="mic" class="round" type="button" data-ic="mic" aria-label="Dikte pakai suara" title="Dikte" hidden></button>
+        <button id="send" class="round solid" type="submit" data-ic="up" aria-label="Kirim"></button>
+      </form>
+      <p id="quota" class="foot-note">Tanya AI bisa salah. Cek lagi info yang penting.</p>
+    </div>
+  </section>
+</div>
+<div id="tutor" class="tutor" hidden role="dialog" aria-modal="true" aria-labelledby="tt">
+  <div class="tcard">
+    <p id="tstep" class="muted"></p><h3 id="tt"></h3><p id="tb"></p>
+    <div class="trow"><button id="tskip" class="ghost" type="button">Lewati</button>
+      <span><button id="tprev" class="ghost" type="button">Kembali</button> <button id="tnext" class="primary" type="button">Lanjut</button></span></div>
+  </div>
+</div>
+<script src="/dl.js"></script>
+<script src="/ui.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

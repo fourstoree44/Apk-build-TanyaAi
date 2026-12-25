@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin - Tanya AI</title><link rel="icon" href="/logo.svg"><link rel="stylesheet" href="/style.css"><script src="/theme.js"></script></head>
+<body class="page"><main class="wrap">
+<header><a class="brand" href="/"><img src="/logo.svg" alt="">Tanya AI</a><div><a class="btn primary" href="/app.html">Ke chat</a></div></header>
+<h1>Panel admin</h1>
+<div id="stats" class="cards"></div>
+<section class="sheet">
+<h2>API key</h2>
+<p id="keyinfo" class="muted">Memuat...</p>
+<form id="keyform" class="row" style="display:flex"><input id="newkey" type="password" autocomplete="off" placeholder="Tempel API key baru" aria-label="API key baru"><button class="primary" type="submit">Ganti</button></form>
+<p id="keymsg" class="muted" role="status"></p>
+</section>
+<section class="sheet">
+<h2>User <span id="state" class="muted"></span></h2>
+<div class="scroll"><table class="users"><thead><tr><th>Username</th><th>Chat hari ini</th><th>Token hari ini</th><th>Total token</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="muted">Angka token itu perkiraan. Angka pastinya ada di dashboard penyedia API.</p>
+</section>
+</main><script src="/admin.js"></script></body></html>

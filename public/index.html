@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tanya AI: asisten AI berbahasa Indonesia</title>
+<meta name="description" content="Tanya AI membaca foto, file, dan project kamu, lalu membantu menulis, belajar, dan membuat web atau kode yang bisa langsung diunduh.">
+<meta property="og:title" content="Tanya AI">
+<meta property="og:description" content="Asisten AI berbahasa Indonesia yang bisa membaca foto, file, dan project, lalu membuat web atau kode yang bisa diunduh.">
+<meta name="theme-color" content="#2b45d4">
+<link rel="icon" href="/logo.svg">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/home.css">
+<script src="/theme.js"></script>
+</head>
+<body class="home">
+<header class="h-nav">
+  <a class="brand" href="/"><img src="/logo.svg" alt="">Tanya AI</a>
+  <nav aria-label="Menu utama"><a href="#fitur">Fitur</a><a href="#api">API</a><a href="#faq">Tanya jawab</a></nav>
+  <div><button type="button" class="iconbtn" data-theme-toggle aria-label="Ganti tema" title="Ganti tema"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor"/></svg></button><a class="btn ghost" href="/app.html" data-open>Masuk</a></div>
+</header>
+
+<main>
+<div class="h-wrap">
+
+<section class="h-hero">
+  <h1>Tanya apa aja.</h1>
+  <p class="h-lead">Asisten AI berbahasa Indonesia yang bisa membaca foto dan file, mencari info terbaru di web, lalu mengerjakan sampai jadi.</p>
+  <form id="ask" class="ask">
+    <textarea id="q" rows="2" maxlength="2000" aria-label="Pertanyaanmu" placeholder="Contoh: buatkan halaman menu untuk warung kopi saya"></textarea>
+    <div><span class="muted">Perlu akun gratis untuk dapat jawaban</span><button class="btn primary" type="submit">Tanya sekarang</button></div>
+  </form>
+  <div class="tries">
+    <button type="button" data-ask="Apa berita teknologi terbaru hari ini?">Berita teknologi hari ini</button>
+    <button type="button" data-ask="Jelaskan cara kerja bunga majemuk dengan contoh angka rupiah">Jelaskan bunga majemuk</button>
+    <button type="button" data-ask="Bikinin halaman web untuk jasa laundry, ada daftar harga dan tombol WhatsApp">Web untuk laundry</button>
+  </div>
+</section>
+
+<section id="fitur" class="h-sec">
+  <h2>Yang bisa kamu suruh</h2>
+  <dl class="h-list">
+    <div><dt>Membaca foto, file, dan project</dt><dd>Kirim foto, dokumen Word atau PowerPoint, file kode, atau satu .zip project. Tanyakan isinya, cari kesalahannya, atau minta dirapikan.</dd></div>
+    <div><dt>Mencari di web sebelum menjawab</dt><dd>Untuk berita, harga, dan hal yang berubah, AI mencari dulu dan mencantumkan link sumbernya, supaya kamu bisa mengecek.</dd></div>
+    <div><dt>Membuat web dan kode</dt><dd>Hasilnya berupa file yang bisa diunduh satuan atau sekaligus sebagai .zip.</dd></div>
+    <div><dt>Tersambung ke GitHub, Drive, dan MCP</dt><dd>Minta AI membaca repo, mencari dokumen di Google Drive, atau memakai alat dari server MCP milikmu.</dd></div>
+    <div><dt>Mengikuti skill buatanmu</dt><dd>Simpan cara kerja yang kamu mau sebagai skill, lalu AI memakainya setiap kali cocok.</dd></div>
+    <div><dt>Berjalan di server sendiri</dt><dd>Ada model Qwen lokal, termasuk untuk membaca foto, sebagai pilihan atau cadangan kalau model cloud bermasalah.</dd></div>
+  </dl>
+</section>
+
+<section id="api" class="h-sec h-api">
+  <div>
+    <h2>Pakai di aplikasimu sendiri</h2>
+    <p class="h-sub">Buat API key di menu Pengaturan, salin Base URL, lalu tempel di library atau aplikasi yang mendukung format OpenAI.</p>
+    <a class="btn ghost" href="/settings.html#api">Buat API key</a>
+  </div>
+  <pre class="sample">from openai import OpenAI
+
+client = OpenAI(
+    base_url="https://domain-kamu/v1",
+    api_key="tanya-...",
+)
+jawab = client.chat.completions.create(
+    model="Qwen3.5 4B (lokal)",
+    messages=[{"role": "user", "content": "Halo"}],
+)
+print(jawab.choices[0].message.content)</pre>
+</section>
+
+<section id="pengembang" class="h-sec">
+  <div class="h-dev">
+    <div>
+      <h2>Dibuat oleh Rezky Aditya</h2>
+      <p class="h-sub">Tanya AI dirancang dan dikembangkan oleh Rezky Aditya, dengan fokus pada tiga hal: nyaman dipakai di HP, berbahasa Indonesia, dan sederhana tanpa banyak langkah.</p>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="h-sec">
+  <h2>Tanya jawab</h2>
+  <div class="h-faq">
+    <details><summary>Harus daftar dulu?</summary><p>Ya. Daftar dengan email, username, dan password, lalu klik link verifikasi yang dikirim ke emailmu. Ini untuk mencegah akun palsu.</p></details>
+    <details><summary>File apa saja yang bisa dikirim?</summary><p>Foto, file teks dan kode, dokumen Word (.docx), PowerPoint (.pptx), dan file .zip berisi project. PDF belum bisa dibaca.</p></details>
+    <details><summary>Kenapa kadang muncul "model sedang dalam perbaikan"?</summary><p>Penyedia model bisa sedang bermasalah atau kuotanya habis. Pilih model lain di menu Model. Sistem juga otomatis mencoba model cadangan.</p></details>
+    <details><summary>Apakah chat saya aman?</summary><p>Password disimpan dalam bentuk hash dan kunci API tidak pernah sampai ke browser. Tapi pesanmu tetap diproses oleh penyedia model AI yang dipilih, jadi jangan kirim data rahasia seperti password atau nomor kartu.</p></details>
+    <details><summary>Apakah jawaban AI selalu benar?</summary><p>Tidak. AI bisa keliru, jadi periksa lagi hal yang penting sebelum dipakai.</p></details>
+    <details><summary>Pesan saya lewat mana saja?</summary><p>Dari browser ke server Tanya AI, lalu ke model yang kamu pilih. Kalau pencarian web atau koneksi dipakai, kata kunci atau permintaannya juga dikirim ke layanan itu.</p></details>
+    <details><summary>Ada batas pemakaian?</summary><p>Ada. Setiap akun punya batas chat per hari supaya layanan tetap adil untuk semua pengguna.</p></details>
+  </div>
+</section>
+
+<section class="h-final">
+  <h2>Daftar sebentar, lalu langsung tanya.</h2>
+  <a class="btn primary" href="/app.html#daftar" data-open-main>Mulai sekarang</a>
+</section>
+
+</div>
+</main>
+<footer class="h-foot"><div class="h-wrap"><span>&copy; <span id="year"></span> Tanya AI. Dikembangkan oleh Rezky Aditya.</span><a href="/app.html">Masuk</a></div></footer>
+<script src="/home.js"></script>
+</body>
+</html>

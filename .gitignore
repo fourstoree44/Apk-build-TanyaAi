@@ -1,0 +1,5 @@
+.env
+secrets.env
+data.db*
+node_modules
+models/
